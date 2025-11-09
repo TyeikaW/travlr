@@ -1,0 +1,22 @@
+{{> header}}
+
+<main>
+  <h2>Available Trips</h2>
+
+  {{#if trips}}
+    <section class="trips">
+      {{#each trips}}
+        <article class="trip">
+          <img src="{{image}}" alt="{{name}}" width="300">
+          <h3>{{name}}</h3>
+          <p>{{length}} – {{price}}</p>
+          <p>{{description}}</p>
+        </article>
+      {{/each}}
+    </section>
+  {{else}}
+    <p>No trips available at this time.</p>
+  {{/if}}
+</main>
+
+{{> footer}}
