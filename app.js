@@ -8,6 +8,7 @@ var hbs = require('hbs'); // add handlebars support
 
 // Load new MVC routes
 var indexRouter = require('./app_server/routes/index');
+var travelRouter = require('./app_server/routes/travel'); // <-- add this
 
 var app = express();
 
@@ -30,6 +31,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.use('/', indexRouter);
+app.use('/travel', travelRouter); // <-- and this
 
 // Error Handling
 

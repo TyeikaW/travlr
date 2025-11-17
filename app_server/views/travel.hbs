@@ -1,16 +1,22 @@
 {{> header}}
 
-<main>
+<main class="container">
   <h2>Available Trips</h2>
 
   {{#if trips}}
     <section class="trips">
       {{#each trips}}
         <article class="trip">
-          <img src="{{image}}" alt="{{name}}" width="300">
+          <img src="/images/{{image}}" alt="{{name}}" width="300">
+
           <h3>{{name}}</h3>
-          <p>{{length}} – {{price}}</p>
-          <p>{{description}}</p>
+
+          <p><strong>Trip Code:</strong> {{code}}</p>
+          <p><strong>Length:</strong> {{length}}</p>
+          <p><strong>Resort:</strong> {{resort}}</p>
+          <p><strong>Per Person:</strong> {{perPerson}}</p>
+
+          <p class="description">{{description}}</p>
         </article>
       {{/each}}
     </section>
@@ -20,3 +26,4 @@
 </main>
 
 {{> footer}}
+

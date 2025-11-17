@@ -1,0 +1,32 @@
+[
+  {
+    "code": "BCH2025",
+    "name": "Beach Paradise Getaway",
+    "length": "7 nights",
+    "start": "2025-06-15",
+    "resort": "Sunny Coast Resort",
+    "perPerson": "$1,799",
+    "image": "beach.jpg",
+    "description": "Beach Paradise Getaway – Relax on warm sands, enjoy crystal blue waters, and unwind with tropical breezes in this coastal escape."
+  },
+  {
+    "code": "CTY2025",
+    "name": "City Lights Tour",
+    "length": "5 nights",
+    "start": "2025-04-10",
+    "resort": "Grand Metropolitan Hotel",
+    "perPerson": "$1,299",
+    "image": "city.jpg",
+    "description": "City Lights Tour – Discover world-class dining, nightlife, architecture, and cultural landmarks in this energetic urban adventure."
+  },
+  {
+    "code": "MTN2025",
+    "name": "Mountain Adventure Retreat",
+    "length": "6 nights",
+    "start": "2025-09-20",
+    "resort": "High Peak Lodge",
+    "perPerson": "$1,599",
+    "image": "mountain.jpg",
+    "description": "Mountain Adventure Retreat – Explore breathtaking trails, fresh mountain air, and peaceful scenic views in this nature-focused getaway."
+  }
+]
