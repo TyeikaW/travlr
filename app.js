@@ -6,9 +6,13 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs'); // add handlebars support
 
-// Load new MVC routes
+// Connect to MongoDB for the API
+require('./app_api/models/db');
+
+// Load MVC and API routes
 var indexRouter = require('./app_server/routes/index');
-var travelRouter = require('./app_server/routes/travel'); // <-- add this
+var travelRouter = require('./app_server/routes/travel');
+var apiRouter = require('./app_api/routes');
 
 var app = express();
 
@@ -31,7 +35,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.use('/', indexRouter);
-app.use('/travel', travelRouter); // <-- and this
+app.use('/travel', travelRouter);
+app.use('/api', apiRouter); // RESTful API endpoints (Module 5)
 
 // Error Handling
 
@@ -50,3 +55,4 @@ app.use(function(err, req, res, next) {
 });
 
 module.exports = app;
+

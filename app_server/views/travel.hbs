@@ -7,7 +7,10 @@
     <section class="trips">
       {{#each trips}}
         <article class="trip">
-          <img src="/images/{{image}}" alt="{{name}}" width="300">
+          <!-- Image now links to the single-trip API endpoint -->
+          <a href="/api/trips/{{code}}">
+            <img src="/images/{{image}}" alt="{{name}}" width="300">
+          </a>
 
           <h3>{{name}}</h3>
 
