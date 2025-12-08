@@ -1,0 +1,14 @@
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">{{ title() }}</a>
+
+    <button class="btn btn-link" type="button" routerLink="/add-trip">
+      Add Trip
+    </button>
+  </div>
+</nav>
+
+<div class="container mt-3">
+  <router-outlet></router-outlet>
+</div>
+
