@@ -1,10 +1,8 @@
 <div class="card" style="width: 16rem;">
-  <div class="card-header">
-    {{ trip.name }}
-  </div>
+  <div class="card-header">{{ trip.name }}</div>
 
   <img
-    [src]="'assets/images/' + trip.image"
+    [src]="'http://localhost:3000/images/' + trip.image"
     alt="trip thumbnail"
     class="card-img-top"
   />
@@ -16,16 +14,12 @@
 
     <p class="card-subtitle mt-3 mb-3 text-muted">
       {{ trip.length }} ·
-      {{ trip.perPerson | currency : 'USD' : 'symbol' }}
-      per person
+      {{ trip.perPerson }} per person
     </p>
 
     <p class="card-text" [innerHTML]="trip.description"></p>
 
-    <button 
-      class="btn btn-primary btn-sm mt-2" 
-      (click)="editTrip()"
-    >
+    <button class="btn btn-primary btn-sm mt-2" (click)="editTrip()">
       Edit Trip
     </button>
   </div>

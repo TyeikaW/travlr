@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Trip } from '../models/trip';
+import { Trip } from '../models/trip';  // ✅ use trip.ts (singular)
 
 @Injectable({
   providedIn: 'root'
@@ -32,3 +32,4 @@ export class TripDataService {
     return this.http.delete(`${this.baseUrl}/${code}`);
   }
 }
+

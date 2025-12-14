@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 const readLine = require('readline');
 
@@ -68,7 +67,8 @@ process.on('SIGTERM', () => {
 // Make the initial connection
 connect();
 
-// Make sure the Trip schema is registered
-require('./travlr');
+// Register Mongoose schemas/models
+require('./travlr'); // Trip schema
+require('./user');   // User schema (Module 7 auth)
 
 module.exports = mongoose;

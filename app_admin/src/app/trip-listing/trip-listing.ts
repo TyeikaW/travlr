@@ -11,7 +11,7 @@ import { TripDataService } from '../services/trip-data';
   imports: [CommonModule, TripCardComponent],
   templateUrl: './trip-listing.html',
   styleUrl: './trip-listing.css',
-  providers: [TripDataService] // optional but fine; service is also providedIn: 'root'
+  providers: [TripDataService]
 })
 export class TripListingComponent implements OnInit {
 
@@ -25,7 +25,9 @@ export class TripListingComponent implements OnInit {
   private loadTrips(): void {
     this.tripDataService.getTrips().subscribe({
       next: (value: Trip[]) => {
+        console.log('Trips from API:', value);
         this.trips = value;
+
         if (value.length > 0) {
           this.message = 'There are ' + value.length + ' trips available.';
         } else {
@@ -34,14 +36,14 @@ export class TripListingComponent implements OnInit {
         console.log(this.message);
       },
       error: (error: any) => {
-        console.log('Error: ' + error);
+        console.log('Error loading trips: ', error);
+        this.message = 'Error loading trips: ' + error.message;
       }
     });
   }
 
   ngOnInit(): void {
-    console.log('ngOnInit');
+    console.log('TripListing ngOnInit');
     this.loadTrips();
   }
 }
-

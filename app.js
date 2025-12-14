@@ -1,18 +1,25 @@
+// Load environment variables (JWT_SECRET, etc.)
+require('dotenv').config();
+
 // Load core modules
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-var hbs = require('hbs'); // add handlebars support
+var hbs = require('hbs');
 
-// Connect to MongoDB for the API
+// ✅ CONNECT TO MONGODB FIRST (registers schemas)
 require('./app_api/models/db');
+
+// Passport (auth) — MUST load AFTER models
+var passport = require('passport');
+require('./app_api/config/passport');
 
 // Load MVC and API routes
 var indexRouter = require('./app_server/routes/index');
 var travelRouter = require('./app_server/routes/travel');
-var apiRouter = require('./app_api/routes'); // RESTful API endpoints (Module 5/6)
+var apiRouter = require('./app_api/routes');
 
 var app = express();
 
@@ -33,23 +40,44 @@ app.use(cookieParser());
 // Static files (CSS, images, client JS)
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 🔹 CORS for Angular SPA (http://localhost:4200)
+// Initialize passport AFTER static middleware
+app.use(passport.initialize());
+
+// 🔐 CORS for Angular admin (http://localhost:4200 → http://localhost:3000/api)
 app.use('/api', (req, res, next) => {
   res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+
+  // IMPORTANT: include Authorization for JWT Bearer tokens
   res.header(
     'Access-Control-Allow-Headers',
-    'Origin, X-Requested-With, Content-Type, Accept'
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization'
   );
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+
+  // Handle preflight requests
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
   next();
 });
 
 // Routes
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
-app.use('/api', apiRouter); // RESTful API endpoints (Module 5/6)
+app.use('/api', apiRouter);
 
-// Error Handling
+// UnauthorizedError handler (required by Module 7 guide)
+app.use((err, req, res, next) => {
+  if (err.name === 'UnauthorizedError') {
+    res.status(401).json({
+      message: err.name + ': ' + err.message
+    });
+  } else {
+    next(err);
+  }
+});
 
 // Catch 404 and forward to error handler
 app.use(function (req, res, next) {
